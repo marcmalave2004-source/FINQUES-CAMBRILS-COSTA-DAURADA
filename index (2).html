@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Finques Cambrils · Propiedades Exclusivas en la Costa Daurada</title>
+<meta name="description" content="Inmobiliaria en Cambrils, Tarragona. Propiedades frente al Mediterráneo en Cambrils, Salou, Vilafortuny y la Costa Daurada." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --base:#0A0A0A;
+  --base-2:#0E0E0E;
+  --gold:#C9A961;
+  --gold-soft:#D8C089;
+  --gold-deep:#A8884A;
+  --cream:#F0EDE8;
+  --cream-dim:rgba(240,237,232,.62);
+  --cream-faint:rgba(240,237,232,.34);
+  --line:rgba(201,169,97,.16);
+  --glass:rgba(255,255,255,.035);
+  --glass-strong:rgba(255,255,255,.06);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+html,body{background:var(--base);color:var(--cream)}
+body{
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  cursor:none;
+}
+::selection{background:rgba(201,169,97,.28);color:var(--cream)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:var(--serif)}
+.muted{color:var(--cream-dim)}
+.gold{color:var(--gold)}
+
+/* gold scrollbar */
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:#080808}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold-deep),var(--gold));border-radius:9px}
+
+/* ============ CUSTOM CURSOR ============ */
+.cursor-dot,.cursor-ring{
+  position:fixed;top:0;left:0;border-radius:50%;
+  pointer-events:none;z-index:99999;
+  mix-blend-mode:difference;
+  will-change:transform;
+}
+.cursor-dot{
+  width:7px;height:7px;background:var(--gold);
+  transform:translate(-50%,-50%);
+}
+.cursor-ring{
+  width:38px;height:38px;border:1px solid rgba(201,169,97,.85);
+  transform:translate(-50%,-50%);
+  transition:width .35s var(--ease),height .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease);
+}
+.cursor-ring.hover{width:62px;height:62px;background:rgba(201,169,97,.12);border-color:transparent}
+@media (hover:none),(max-width:760px){ .cursor-dot,.cursor-ring{display:none} body{cursor:auto} }
+
+/* ============ LOADER ============ */
+#loader{
+  position:fixed;inset:0;z-index:100000;background:var(--base);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:30px;transition:opacity 1s var(--ease),visibility 1s;
+}
+#loader.done{opacity:0;visibility:hidden}
+.load-brand{
+  font-family:var(--serif);font-size:clamp(28px,5vw,52px);font-weight:500;
+  letter-spacing:.02em;color:var(--cream);text-align:center;overflow:hidden;
+}
+.load-brand span{display:inline-block;transform:translateY(110%);animation:loadUp .9s var(--ease) forwards}
+.load-brand .sub{
+  display:block;font-family:var(--sans);font-size:12px;letter-spacing:.5em;
+  color:var(--gold);margin-top:14px;text-transform:uppercase;font-weight:400;
+}
+@keyframes loadUp{to{transform:translateY(0)}}
+.load-bar{width:min(320px,60vw);height:1px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.load-bar i{position:absolute;inset:0;width:0%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-soft))}
+.load-pct{font-family:var(--serif);font-size:14px;letter-spacing:.3em;color:var(--cream-dim)}
+.load-pct b{color:var(--gold);font-weight:500}
+
+/* ============ PROGRESS BAR ============ */
+#progress{
+  position:fixed;top:0;left:0;height:2px;width:0%;z-index:9000;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold-soft),var(--gold));
+  box-shadow:0 0 14px rgba(201,169,97,.6);
+}
+
+/* ============ NAVBAR ============ */
+#nav{
+  position:fixed;top:0;left:0;width:100%;z-index:8000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px clamp(20px,5vw,64px);
+  transition:padding .5s var(--ease),background .5s var(--ease),border-color .5s var(--ease);
+  border-bottom:1px solid transparent;
+}
+#nav.scrolled{
+  padding:16px clamp(20px,5vw,64px);
+  background:rgba(10,10,10,.55);
+  backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid var(--line);
+}
+.nav-logo{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:.02em;display:flex;align-items:baseline;gap:9px}
+.nav-logo b{color:var(--gold);font-weight:600}
+.nav-logo small{font-family:var(--sans);font-size:9px;letter-spacing:.45em;color:var(--cream-faint);text-transform:uppercase;font-weight:400}
+.nav-links{display:flex;gap:38px;align-items:center}
+.nav-links a{font-size:13px;letter-spacing:.08em;color:var(--cream-dim);position:relative;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold);transition:width .4s var(--ease)}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  font-size:12px;letter-spacing:.1em;padding:11px 22px;border:1px solid var(--line);
+  border-radius:40px;color:var(--gold);text-transform:uppercase;
+  transition:background .4s var(--ease),color .4s,border-color .4s;
+}
+.nav-cta:hover{background:var(--gold);color:var(--base);border-color:var(--gold)}
+@media(max-width:880px){.nav-links{display:none}}
+
+/* ============ LAYOUT ============ */
+section{position:relative}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.42em;
+  text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:26px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.6}
+h2.title{font-family:var(--serif);font-weight:400;line-height:1.04;font-size:clamp(38px,6vw,76px);letter-spacing:-.01em}
+.lead{font-size:clamp(15px,1.4vw,18px);color:var(--cream-dim);max-width:54ch;margin-top:22px;font-weight:300}
+
+/* ============ HERO ============ */
+#hero{height:100vh;min-height:680px;display:flex;align-items:center;overflow:hidden}
+#three-canvas{position:absolute;inset:0;z-index:1}
+.hero-grad{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(120% 90% at 70% 40%,transparent 30%,rgba(10,10,10,.55) 75%,var(--base) 100%),
+  linear-gradient(180deg,rgba(10,10,10,.45) 0%,transparent 25%,transparent 70%,var(--base) 100%);}
+.hero-inner{position:relative;z-index:3;width:100%}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:14px;padding:9px 20px;border-radius:40px;
+  border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:34px;
+}
+.hero-badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8vw,108px);line-height:.98;letter-spacing:-.015em;max-width:15ch}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:clamp(16px,1.6vw,21px);color:var(--cream-dim);max-width:46ch;margin:30px 0 42px;font-weight:300}
+.hero-actions{display:flex;gap:18px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-size:14px;letter-spacing:.06em;
+  padding:17px 32px;border-radius:48px;transition:transform .5s var(--ease),background .5s,color .5s,box-shadow .5s;
+  will-change:transform;
+}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:var(--gold);color:var(--base);font-weight:500;box-shadow:0 10px 40px -12px rgba(201,169,97,.6)}
+.btn-primary:hover{box-shadow:0 16px 56px -10px rgba(201,169,97,.85)}
+.btn-ghost{border:1px solid var(--line);color:var(--cream);background:var(--glass);backdrop-filter:blur(10px)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--cream-faint);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;top:-50%;left:0;width:100%;height:50%;background:var(--gold);animation:scrolldown 2s var(--ease) infinite}
+@keyframes scrolldown{to{top:100%}}
+
+/* ============ STATS ============ */
+#stats{padding:clamp(70px,9vw,120px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat{padding:18px 30px;text-align:center;position:relative}
+.stat:not(:last-child)::after{content:"";position:absolute;right:0;top:14%;height:72%;width:1px;background:var(--line)}
+.stat .num{font-family:var(--serif);font-size:clamp(46px,6vw,82px);font-weight:500;line-height:1;color:var(--cream);letter-spacing:-.02em}
+.stat .num span{color:var(--gold)}
+.stat .lab{margin-top:14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+@media(max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:46px 0}.stat:nth-child(2)::after{display:none}}
+
+/* ============ SECTION HEAD ============ */
+.sec-head{padding:clamp(80px,11vw,150px) 0 clamp(40px,5vw,70px);display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+
+/* ============ SERVICES ============ */
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding-bottom:clamp(60px,8vw,110px)}
+.svc-card{
+  position:relative;padding:46px 44px;border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--glass-strong),rgba(255,255,255,.012));
+  overflow:hidden;transform-style:preserve-3d;transition:border-color .5s;
+  min-height:300px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.svc-card:hover{border-color:rgba(201,169,97,.4)}
+.svc-glow{position:absolute;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,169,97,.22),transparent 62%);
+  pointer-events:none;opacity:0;transition:opacity .5s;transform:translate(-50%,-50%);left:0;top:0;filter:blur(12px)}
+.svc-card:hover .svc-glow{opacity:1}
+.svc-inner{transform-style:preserve-3d;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;height:100%;gap:30px}
+.svc-no{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.2em}
+.svc-card h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3vw,38px);line-height:1.05;letter-spacing:-.01em}
+.svc-card p{color:var(--cream-dim);font-size:15px;max-width:38ch;margin-top:14px}
+.svc-icon{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold);transition:transform .6s var(--ease),background .5s}
+.svc-card:hover .svc-icon{background:rgba(201,169,97,.12);transform:translateZ(40px) rotate(8deg)}
+.svc-icon svg{width:20px;height:20px}
+.svc-card h3,.svc-card p{transition:transform .6s var(--ease)}
+.svc-card:hover h3{transform:translateZ(30px)}
+.svc-card:hover p{transform:translateZ(18px)}
+@media(max-width:760px){.svc-grid{grid-template-columns:1fr}}
+
+/* ============ PROPERTIES ============ */
+#props{padding-bottom:clamp(70px,9vw,130px)}
+.prop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prop{position:relative;border-radius:16px;overflow:hidden;cursor:none;aspect-ratio:4/5;border:1px solid var(--line)}
+.prop:nth-child(1),.prop:nth-child(6){aspect-ratio:4/3}
+.prop img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter 1.1s;filter:grayscale(.3) brightness(.82)}
+.prop:hover img{transform:scale(1.07);filter:grayscale(0) brightness(.92)}
+.prop-veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.85) 0%,transparent 55%);z-index:2}
+.prop-meta{position:absolute;left:0;bottom:0;z-index:3;padding:26px 26px;width:100%}
+.prop-meta .loc{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.prop-meta h4{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);font-weight:500;line-height:1.1}
+.prop-meta .price{font-size:13px;color:var(--cream-dim);margin-top:8px;letter-spacing:.04em}
+.prop-tag{position:absolute;top:18px;right:18px;z-index:3;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:30px;background:rgba(10,10,10,.5);backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--cream)}
+.prop-plus{position:absolute;top:18px;left:18px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(10,10,10,.4);backdrop-filter:blur(8px);display:grid;place-items:center;color:var(--gold);opacity:0;transform:scale(.7);transition:.5s var(--ease)}
+.prop:hover .prop-plus{opacity:1;transform:scale(1)}
+@media(max-width:880px){.prop-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.prop-grid{grid-template-columns:1fr}.prop,.prop:nth-child(1),.prop:nth-child(6){aspect-ratio:4/3}}
+
+/* ============ LIGHTBOX ============ */
+#lightbox{position:fixed;inset:0;z-index:9500;background:rgba(6,6,6,.92);backdrop-filter:blur(20px);
+  display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+#lightbox.open{opacity:1;visibility:visible}
+.lb-stage{max-width:84vw;max-height:82vh;position:relative;transform:scale(.94);transition:transform .6s var(--ease)}
+#lightbox.open .lb-stage{transform:scale(1)}
+.lb-stage img{max-width:84vw;max-height:74vh;border-radius:10px;object-fit:contain;border:1px solid var(--line)}
+.lb-cap{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;gap:20px}
+.lb-cap h4{font-family:var(--serif);font-size:26px;font-weight:500}
+.lb-cap .loc{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.lb-cap .price{font-size:14px;color:var(--cream-dim)}
+.lb-close{position:fixed;top:30px;right:34px;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;color:var(--cream);z-index:9600}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;color:var(--cream);z-index:9600}
+.lb-nav.prev{left:30px}.lb-nav.next{right:30px}
+.lb-count{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--serif);letter-spacing:.3em;color:var(--cream-dim);z-index:9600}
+.lb-count b{color:var(--gold)}
+
+/* ============ WHY US (parallax) ============ */
+#why{padding:clamp(90px,13vw,180px) 0;overflow:hidden;position:relative}
+.why-bg{position:absolute;inset:-15% 0;z-index:0;background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80');background-size:cover;background-position:center;filter:grayscale(.5) brightness(.28);will-change:transform}
+.why-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 80% at 50% 50%,rgba(10,10,10,.55),var(--base))}
+.why-inner{position:relative;z-index:2;max-width:920px;margin:0 auto;text-align:center}
+.why-reveal{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.4vw,58px);line-height:1.25;letter-spacing:-.01em}
+.why-reveal .w{display:inline-block;opacity:.12;transition:opacity .5s var(--ease),transform .5s var(--ease);transform:translateY(8px)}
+.why-reveal .w.on{opacity:1;transform:translateY(0)}
+.why-reveal .w.hl{color:var(--gold);font-style:italic}
+.why-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:64px;position:relative;z-index:2}
+.why-feat{padding:30px 24px;border:1px solid var(--line);border-radius:16px;background:rgba(10,10,10,.4);backdrop-filter:blur(12px);text-align:left}
+.why-feat .k{font-family:var(--serif);font-size:34px;color:var(--gold);font-weight:500}
+.why-feat h5{font-size:14px;letter-spacing:.06em;margin:12px 0 8px;font-weight:500}
+.why-feat p{font-size:13.5px;color:var(--cream-dim)}
+@media(max-width:760px){.why-feats{grid-template-columns:1fr}}
+
+/* ============ TESTIMONIALS ============ */
+#testi{padding:clamp(80px,11vw,150px) 0}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testi-card{padding:40px 36px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--glass-strong),rgba(255,255,255,.01));display:flex;flex-direction:column;gap:22px}
+.stars{display:flex;gap:5px;color:var(--gold)}
+.stars svg{width:16px;height:16px}
+.testi-card p{font-family:var(--serif);font-size:21px;line-height:1.45;font-weight:400;color:var(--cream);font-style:italic}
+.testi-who{display:flex;align-items:center;gap:14px;margin-top:auto}
+.testi-ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--gold-deep),var(--gold-soft));display:grid;place-items:center;font-family:var(--serif);color:var(--base);font-size:18px;font-weight:600}
+.testi-who b{display:block;font-size:14px;font-weight:500;letter-spacing:.02em}
+.testi-who small{font-size:12px;color:var(--cream-dim);letter-spacing:.04em}
+@media(max-width:880px){.testi-grid{grid-template-columns:1fr}}
+
+/* ============ CTA ============ */
+#cta{padding:clamp(90px,12vw,160px) 0;text-align:center;position:relative;overflow:hidden}
+.cta-orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,97,.16),transparent 60%);filter:blur(30px);z-index:0;pointer-events:none}
+.cta-inner{position:relative;z-index:2;max-width:880px;margin:0 auto}
+.cta-inner h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,6vw,82px);line-height:1.02;letter-spacing:-.01em}
+.cta-inner h2 em{font-style:italic;color:var(--gold)}
+.cta-inner p{color:var(--cream-dim);font-size:17px;margin:26px auto 44px;max-width:48ch}
+.magnetic-wrap{display:inline-block;will-change:transform}
+.btn-mag{font-size:15px;padding:21px 44px}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);padding:clamp(60px,8vw,100px) 0 40px;background:var(--base-2)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:60px}
+.foot-brand .nav-logo{font-size:26px;margin-bottom:20px}
+.foot-brand p{color:var(--cream-dim);font-size:14px;max-width:34ch}
+.foot-col h6{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;font-weight:500}
+.foot-col a,.foot-col p{display:block;color:var(--cream-dim);font-size:14px;margin-bottom:13px;transition:color .3s}
+.foot-col a:hover{color:var(--gold)}
+.foot-col .ph{color:var(--cream);font-family:var(--serif);font-size:19px}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:34px;border-top:1px solid var(--line);gap:20px;flex-wrap:wrap}
+.foot-bottom small{color:var(--cream-faint);font-size:12px;letter-spacing:.04em}
+.foot-ig{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:13px;letter-spacing:.04em}
+.foot-ig svg{width:16px;height:16px}
+@media(max-width:880px){.foot-grid{grid-template-columns:1fr 1fr;gap:44px}}
+@media(max-width:540px){.foot-grid{grid-template-columns:1fr}}
+
+/* ============ WHATSAPP FLOAT ============ */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:7000;width:60px;height:60px;border-radius:50%;background:var(--gold);color:var(--base);display:grid;place-items:center;box-shadow:0 12px 40px -8px rgba(201,169,97,.7);transition:transform .5s var(--ease);will-change:transform}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:28px;height:28px}
+@media(max-width:760px){.wa-float{width:54px;height:54px;bottom:20px;right:20px}}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}.reveal-d4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="load-brand">
+    <span>Finques Cambrils</span>
+    <small class="sub">Costa Daurada</small>
+  </div>
+  <div class="load-bar"><i id="loadFill"></i></div>
+  <div class="load-pct"><b id="loadPct">0</b>%</div>
+</div>
+
+<!-- PROGRESS -->
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo" data-cursor>Finques <b>Cambrils</b> <small>Costa Daurada</small></a>
+  <div class="nav-links">
+    <a href="#stats" data-cursor>Nosotros</a>
+    <a href="#services" data-cursor>Servicios</a>
+    <a href="#props" data-cursor>Propiedades</a>
+    <a href="#testi" data-cursor>Opiniones</a>
+  </div>
+  <a href="#cta" class="nav-cta" data-cursor>Contactar</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="three-canvas"></canvas>
+  <div class="hero-grad"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-badge reveal in"><i></i>Cambrils · Salou · Vilafortuny · Costa Daurada</div>
+    <h1 class="hero-title">Propiedades <em>exclusivas</em> en la Costa Daurada</h1>
+    <p class="hero-sub">Tu hogar frente al Mediterráneo en Cambrils, Salou y la Costa Daurada. Una selección curada de villas, áticos y residencias de lujo.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/34636342246" target="_blank" rel="noopener" class="btn btn-primary magnetic" data-cursor>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.115zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        WhatsApp
+      </a>
+      <a href="#props" class="btn btn-ghost magnetic" data-cursor>Ver Propiedades
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll<i></i></div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num" data-count="20" data-suffix="+"><span>0</span></div><div class="lab">Años de experiencia</div></div>
+      <div class="stat reveal reveal-d1"><div class="num" data-count="800" data-suffix="+"><span>0</span></div><div class="lab">Propiedades vendidas</div></div>
+      <div class="stat reveal reveal-d2"><div class="num" data-count="98" data-suffix="%"><span>0</span></div><div class="lab">Clientes satisfechos</div></div>
+      <div class="stat reveal reveal-d3"><div class="num" data-count="4" data-suffix=""><span>0</span></div><div class="lab">Zonas Costa Daurada</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Lo que hacemos</span>
+        <h2 class="title reveal reveal-d1">Un servicio integral,<br>a la altura del lujo</h2>
+      </div>
+      <p class="lead reveal reveal-d2">Acompañamos cada operación con discreción, conocimiento del mercado local y una red privada de propiedades de alto standing.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc-card tilt reveal" data-cursor>
+        <span class="svc-glow"></span>
+        <div class="svc-inner">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
+          <div>
+            <span class="svc-no">01</span>
+            <h3>Compraventa</h3>
+            <p>Asesoramiento experto en la compra y venta de villas, áticos y residencias frente al mar con valoración precisa de cada activo.</p>
+          </div>
+        </div>
+      </article>
+      <article class="svc-card tilt reveal reveal-d1" data-cursor>
+        <span class="svc-glow"></span>
+        <div class="svc-inner">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/><path d="M16 3v4"/></svg></div>
+          <div>
+            <span class="svc-no">02</span>
+            <h3>Alquiler vacacional</h3>
+            <p>Gestión completa de alquileres premium en la costa: marketing, reservas, mantenimiento y atención al inquilino de principio a fin.</p>
+          </div>
+        </div>
+      </article>
+      <article class="svc-card tilt reveal reveal-d2" data-cursor>
+        <span class="svc-glow"></span>
+        <div class="svc-inner">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5h-5"/></svg></div>
+          <div>
+            <span class="svc-no">03</span>
+            <h3>Inversión inmobiliaria</h3>
+            <p>Identificamos oportunidades de alta rentabilidad en la Costa Daurada y estructuramos tu inversión con datos de mercado reales.</p>
+          </div>
+        </div>
+      </article>
+      <article class="svc-card tilt reveal reveal-d3" data-cursor>
+        <span class="svc-glow"></span>
+        <div class="svc-inner">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div>
+            <span class="svc-no">04</span>
+            <h3>Gestión de patrimonios</h3>
+            <p>Administración integral de carteras inmobiliarias para clientes que buscan preservar y hacer crecer su patrimonio con total tranquilidad.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section id="props">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Selección privada</span>
+        <h2 class="title reveal reveal-d1">Propiedades destacadas</h2>
+      </div>
+      <p class="lead reveal reveal-d2">Una muestra de nuestra cartera frente al Mediterráneo. Cada propiedad, una historia distinta de luz, mar y arquitectura.</p>
+    </div>
+    <div class="prop-grid" id="propGrid"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-bg" id="whyBg"></div>
+  <div class="wrap">
+    <div class="why-inner">
+      <span class="eyebrow reveal" style="justify-content:center;display:inline-flex">Por qué elegirnos</span>
+      <p class="why-reveal" id="whyReveal">Más de dos décadas conociendo cada rincón de la Costa Daurada nos permite encontrar no solo una propiedad, sino el lugar exacto donde tu vida frente al mar comienza.</p>
+    </div>
+    <div class="why-feats">
+      <div class="why-feat reveal"><div class="k">↗</div><h5>Conocimiento local</h5><p>Nacidos y arraigados en Cambrils, conocemos cada calle, cala y oportunidad antes que nadie.</p></div>
+      <div class="why-feat reveal reveal-d1"><div class="k">◇</div><h5>Discreción absoluta</h5><p>Operaciones confidenciales y trato personalizado para clientes que valoran su privacidad.</p></div>
+      <div class="why-feat reveal reveal-d2"><div class="k">⊕</div><h5>Red exclusiva</h5><p>Acceso a propiedades off-market que nunca llegan a los portales públicos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Confianza</span>
+        <h2 class="title reveal reveal-d1">Lo que dicen<br>nuestros clientes</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <article class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Encontraron la villa de nuestros sueños en Cambrils en menos de un mes. Trato impecable y un conocimiento del mercado que marca la diferencia."</p>
+        <div class="testi-who"><div class="testi-ava">M</div><div><b>Marçal Folch</b><small>Comprador · Cambrils</small></div></div>
+      </article>
+      <article class="testi-card reveal reveal-d1">
+        <div class="stars">★★★★★</div>
+        <p>"Vendimos nuestro ático en Salou por encima del precio esperado. Profesionalidad, discreción y resultados reales. No puedo pedir más."</p>
+        <div class="testi-who"><div class="testi-ava">N</div><div><b>Núria Bonet</b><small>Vendedora · Salou</small></div></div>
+      </article>
+      <article class="testi-card reveal reveal-d2">
+        <div class="stars">★★★★★</div>
+        <p>"Como inversor extranjero, me guiaron en cada paso con total transparencia. Hoy mi cartera en la Costa Daurada no para de crecer."</p>
+        <div class="testi-who"><div class="testi-ava">J</div><div><b>Jordi Vilaró</b><small>Inversor · Vilafortuny</small></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-orb" id="ctaOrb"></div>
+  <div class="wrap">
+    <div class="cta-inner">
+      <span class="eyebrow reveal" style="display:inline-flex">Hablemos</span>
+      <h2 class="reveal reveal-d1">¿Buscas tu propiedad <em>ideal</em> en la Costa Daurada?</h2>
+      <p class="reveal reveal-d2">Cuéntanos qué imaginas y te abrimos las puertas de las mejores propiedades de Cambrils, Salou y la Costa Daurada. Sin compromiso.</p>
+      <div class="magnetic-wrap reveal reveal-d3" id="ctaMag">
+        <a href="https://wa.me/34636342246" target="_blank" rel="noopener" class="btn btn-primary btn-mag" data-cursor>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.115zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="nav-logo">Finques <b>Cambrils</b></div>
+        <p>Inmobiliaria en la Costa Daurada. Venta y alquiler de propiedades frente al Mediterráneo en Cambrils, Salou, Vilafortuny y alrededores.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Contacto</h6>
+        <p>C/ País Basc, 21</p>
+        <p>43850 Cambrils · Tarragona</p>
+        <a href="/cdn-cgi/l/email-protection#0a63646c654a786f647e63646d696b67687863667924696567"><span class="__cf_email__" data-cfemail="dab3b4bcb59aa8bfb4aeb3b4bdb9bbb7b8a8b3b6a9f4b9b5b7">[email&#160;protected]</span></a>
+      </div>
+      <div class="foot-col">
+        <h6>WhatsApp</h6>
+        <a href="https://wa.me/34636342246" target="_blank" rel="noopener" class="ph">+34 636 342 246</a>
+        <a href="https://wa.me/34619931913" target="_blank" rel="noopener" class="ph" style="font-size:15px">+34 619 931 913</a>
+      </div>
+      <div class="foot-col">
+        <h6>Síguenos</h6>
+        <a href="https://instagram.com/finques_cambrils" target="_blank" rel="noopener" class="foot-ig">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @finques_cambrils
+        </a>
+        <a href="#hero">Volver arriba ↑</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <small>© 2026 Finques Cambrils Costa Daurada. Todos los derechos reservados.</small>
+      <small>Diseñado frente al Mediterráneo · Cambrils</small>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/34636342246" target="_blank" rel="noopener" class="wa-float magnetic" data-cursor aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.115zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button class="lb-close" data-cursor aria-label="Cerrar">✕</button>
+  <button class="lb-nav prev" data-cursor aria-label="Anterior">‹</button>
+  <button class="lb-nav next" data-cursor aria-label="Siguiente">›</button>
+  <div class="lb-stage">
+    <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" />
+    <div class="lb-cap">
+      <div><div class="loc" id="lbLoc"></div><h4 id="lbTitle"></h4></div>
+      <div class="price" id="lbPrice"></div>
+    </div>
+  </div>
+  <div class="lb-count"><b id="lbNow">1</b> / <span id="lbTotal">6</span></div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+/* ===================== DATA ===================== */
+const PROPS=[
+  {img:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=80',title:'Villa con jardín privado',loc:'Vilafortuny',price:'Desde 395.000 €',tag:'Exclusiva'},
+  {img:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80',title:'Casa pareada de lujo',loc:'Golf Bonmont',price:'Desde 350.000 €',tag:'Venta'},
+  {img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80',title:'Ático con vistas al mar',loc:'Cambrils Port',price:'Desde 290.000 €',tag:'Venta'},
+  {img:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80',title:'Apartamento frente al mar',loc:'Vilafortuny',price:'Desde 145.000 €',tag:'Venta'},
+  {img:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1400&q=80',title:'Villa climatizada con piscina',loc:'Salou',price:'Desde 480.000 €',tag:'Exclusiva'},
+  {img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80',title:'Casa individual con solárium',loc:'Miami Platja',price:'Desde 233.000 €',tag:'Venta'},
+];
+
+/* ===================== RENDER PROPERTIES ===================== */
+const grid=document.getElementById('propGrid');
+PROPS.forEach((p,i)=>{
+  const el=document.createElement('div');
+  el.className='prop reveal'+(i%3?' reveal-d'+(i%3):'');
+  el.dataset.cursor='';
+  el.dataset.idx=i;
+  el.innerHTML=`
+    <span class="prop-tag">${p.tag}</span>
+    <span class="prop-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></span>
+    <img src="${p.img}" alt="${p.title} en ${p.loc}" loading="lazy" />
+    <div class="prop-veil"></div>
+    <div class="prop-meta">
+      <div class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>${p.loc}</div>
+      <h4>${p.title}</h4>
+      <div class="price">${p.price}</div>
+    </div>`;
+  el.addEventListener('click',()=>openLightbox(i));
+  grid.appendChild(el);
+});
+
+/* ===================== LIGHTBOX ===================== */
+const lb=document.getElementById('lightbox');
+let lbIdx=0;
+document.getElementById('lbTotal').textContent=PROPS.length;
+function openLightbox(i){lbIdx=i;syncLB();lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLightbox(){lb.classList.remove('open');document.body.style.overflow='';}
+function syncLB(){
+  const p=PROPS[lbIdx];
+  document.getElementById('lbImg').src=p.img;
+  document.getElementById('lbTitle').textContent=p.title;
+  document.getElementById('lbLoc').textContent=p.loc;
+  document.getElementById('lbPrice').textContent=p.price;
+  document.getElementById('lbNow').textContent=lbIdx+1;
+}
+function nav(d){lbIdx=(lbIdx+d+PROPS.length)%PROPS.length;syncLB();}
+lb.querySelector('.lb-close').addEventListener('click',closeLightbox);
+lb.querySelector('.prev').addEventListener('click',()=>nav(-1));
+lb.querySelector('.next').addEventListener('click',()=>nav(1));
+lb.addEventListener('click',e=>{if(e.target===lb)closeLightbox();});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLightbox();
+  if(e.key==='ArrowRight')nav(1);
+  if(e.key==='ArrowLeft')nav(-1);
+});
+
+/* ===================== LOADER ===================== */
+let prog=0;
+const loadFill=document.getElementById('loadFill'),loadPct=document.getElementById('loadPct');
+const loadTimer=setInterval(()=>{
+  prog+=Math.random()*9+3;
+  if(prog>=100){prog=100;clearInterval(loadTimer);finishLoad();}
+  loadFill.style.width=prog+'%';
+  loadPct.textContent=Math.floor(prog);
+},120);
+function finishLoad(){
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('done');
+    startReveals();
+  },450);
+}
+
+/* ===================== CUSTOM CURSOR ===================== */
+const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;});
+(function ring2(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(ring2);})();
+document.querySelectorAll('[data-cursor],a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+});
+
+/* ===================== LENIS SMOOTH SCROLL ===================== */
+let lenis;
+if(window.Lenis){
+  lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});
+  function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+  requestAnimationFrame(raf);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t){e.preventDefault();lenis.scrollTo(t,{offset:0,duration:1.4});}
+    });
+  });
+}
+
+/* ===================== PROGRESS + NAV ===================== */
+const progress=document.getElementById('progress'),navBar=document.getElementById('nav');
+function onScroll(){
+  const st=window.scrollY||document.documentElement.scrollTop;
+  const h=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(st/h*100)+'%';
+  navBar.classList.toggle('scrolled',st>60);
+  // parallax why bg
+  const why=document.getElementById('why');
+  if(why){const r=why.getBoundingClientRect();const wb=document.getElementById('whyBg');
+    if(r.bottom>0&&r.top<innerHeight){wb.style.transform=`translateY(${(r.top-innerHeight/2)*-0.08}px)`;}}
+}
+if(lenis){lenis.on('scroll',onScroll);}else{window.addEventListener('scroll',onScroll);}
+onScroll();
+
+/* ===================== REVEAL OBSERVER ===================== */
+let revealStarted=false;
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);
+    if(en.target.querySelector&&en.target.querySelector('[data-count]')) {}
+  }});
+},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+function startReveals(){
+  revealStarted=true;
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+/* ===================== COUNTERS ===================== */
+const countIO=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const el=en.target,target=+el.dataset.count,suf=el.dataset.suffix||'',span=el.querySelector('span');
+      const t0=performance.now(),dur=1800;
+      function tick(now){
+        const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+        span.textContent=Math.floor(e*target);
+        if(p<1)requestAnimationFrame(tick);else{span.textContent=target;el.innerHTML=`<span>${target}</span>${suf}`;}
+      }
+      requestAnimationFrame(tick);
+      countIO.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>countIO.observe(el));
+
+/* ===================== WHY: word-by-word reveal ===================== */
+(function(){
+  const el=document.getElementById('whyReveal');
+  const hot=['mar','Mediterráneo','frente','vida','exacto','Costa','Daurada'];
+  const words=el.textContent.trim().split(/\s+/);
+  el.innerHTML=words.map(w=>{
+    const clean=w.replace(/[.,]/g,'');
+    const hl=hot.includes(clean)?' hl':'';
+    return `<span class="w${hl}">${w}</span>`;
+  }).join(' ');
+  const spans=[...el.querySelectorAll('.w')];
+  const wio=new IntersectionObserver((ents)=>{
+    ents.forEach(en=>{
+      if(en.isIntersecting){
+        spans.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),i*55));
+        wio.disconnect();
+      }
+    });
+  },{threshold:.4});
+  wio.observe(el);
+})();
+
+/* ===================== SERVICE 3D TILT + GLOW ===================== */
+document.querySelectorAll('.svc-card.tilt').forEach(card=>{
+  const inner=card.querySelector('.svc-inner'),glow=card.querySelector('.svc-glow');
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=e.clientX-r.left,y=e.clientY-r.top;
+    const rx=((y/r.height)-.5)*-10,ry=((x/r.width)-.5)*12;
+    inner.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+    glow.style.left=x+'px';glow.style.top=y+'px';
+  });
+  card.addEventListener('mouseleave',()=>{inner.style.transform='rotateX(0) rotateY(0)';});
+});
+
+/* ===================== MAGNETIC BUTTONS ===================== */
+document.querySelectorAll('.magnetic').forEach(btn=>{
+  const strength=22;
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+    btn.style.transform=`translate(${x/r.width*strength}px,${y/r.height*strength}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>{btn.style.transform='translate(0,0)';});
+});
+// CTA wrapper magnetic (bigger field)
+(function(){
+  const wrap=document.getElementById('ctaMag');if(!wrap)return;
+  const btn=wrap.querySelector('.btn');
+  wrap.addEventListener('mousemove',e=>{
+    const r=wrap.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+    btn.style.transform=`translate(${x*.25}px,${y*.4}px)`;
+  });
+  wrap.addEventListener('mouseleave',()=>{btn.style.transform='translate(0,0)';});
+})();
+
+/* ===================== THREE.JS WIREFRAME VILLA + BLUEPRINT GRID + PARTICLES ===================== */
+(function(){
+  if(!window.THREE)return;
+  const canvas=document.getElementById('three-canvas');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);
+  camera.position.set(0,1,6.4);
+
+  const GOLD=0xC9A961,GOLD_SOFT=0xD8C089;
+  const lineMat=new THREE.LineBasicMaterial({color:GOLD,transparent:true,opacity:.85});
+  const lineSoft=new THREE.LineBasicMaterial({color:GOLD_SOFT,transparent:true,opacity:.45});
+  const faceMat=new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.05,side:THREE.DoubleSide});
+  const roofFace=new THREE.MeshBasicMaterial({color:GOLD_SOFT,transparent:true,opacity:.07,side:THREE.DoubleSide});
+
+  const edges=(geo,mat)=>new THREE.LineSegments(new THREE.EdgesGeometry(geo),mat);
+
+  /* ---- VILLA (architectural wireframe) ---- */
+  const villa=new THREE.Group();
+
+  // main volume
+  const wallGeo=new THREE.BoxGeometry(2.4,1.5,2.2);
+  villa.add(edges(wallGeo,lineMat));
+  villa.add(new THREE.Mesh(wallGeo,faceMat));
+
+  // lower side wing (gives an L-shaped luxury villa silhouette)
+  const wingGeo=new THREE.BoxGeometry(1.3,1.0,1.6);
+  const wing=edges(wingGeo,lineSoft); wing.position.set(1.55,-.25,.2); villa.add(wing);
+  const wingF=new THREE.Mesh(wingGeo,faceMat); wingF.position.copy(wing.position); villa.add(wingF);
+
+  // pyramid roof over main volume
+  const roofGeo=new THREE.ConeGeometry(1.92,1.15,4);
+  const roof=edges(roofGeo,lineMat); roof.rotation.y=Math.PI/4; roof.position.y=1.325; villa.add(roof);
+  const roofF=new THREE.Mesh(roofGeo,roofFace); roofF.rotation.y=Math.PI/4; roofF.position.y=1.325; villa.add(roofF);
+
+  // flat roof slab over wing
+  const slabGeo=new THREE.BoxGeometry(1.34,.06,1.64);
+  const slab=edges(slabGeo,lineSoft); slab.position.set(1.55,.28,.2); villa.add(slab);
+
+  // chimney
+  const chimGeo=new THREE.BoxGeometry(.28,.6,.28);
+  const chim=edges(chimGeo,lineSoft); chim.position.set(-.55,1.35,.2); villa.add(chim);
+
+  // facade openings (door + windows) drawn as line rects on the front face (z = 1.1)
+  const fz=1.101;
+  const rect=(w,h,x,y,mat)=>{const g=edges(new THREE.PlaneGeometry(w,h),mat);g.position.set(x,y,fz);return g;};
+  villa.add(rect(.5,.86,-.55,-.32,lineSoft));   // door
+  villa.add(rect(.5,.5,.55,.18,lineSoft));      // window R
+  villa.add(rect(.5,.5,-.55,.55,lineSoft));     // window upper L
+  villa.add(rect(.5,.5,.55,.55,lineSoft));      // window upper R
+
+  villa.position.y=-.15;
+  scene.add(villa);
+
+  /* ---- BLUEPRINT GROUND GRID ---- */
+  const grid=new THREE.GridHelper(34,34,GOLD,GOLD);
+  grid.material.transparent=true; grid.material.opacity=.085; grid.position.y=-1.05;
+  scene.add(grid);
+  // subtle radial fade ring under villa
+  const ringGeo=new THREE.RingGeometry(.2,3.4,64);
+  const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.04,side:THREE.DoubleSide}));
+  ring.rotation.x=-Math.PI/2; ring.position.y=-1.04; scene.add(ring);
+
+  /* ---- FLOATING GOLD PARTICLES ---- */
+  const pCount=560;
+  const pGeo=new THREE.BufferGeometry();
+  const pos=new Float32Array(pCount*3),seed=new Float32Array(pCount);
+  for(let i=0;i<pCount;i++){
+    const rdist=4+Math.random()*9;
+    const th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
+    pos[i*3]=rdist*Math.sin(ph)*Math.cos(th);
+    pos[i*3+1]=(Math.random()*8-2);
+    pos[i*3+2]=rdist*Math.cos(ph);
+    seed[i]=Math.random()*Math.PI*2;
+  }
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pMat=new THREE.PointsMaterial({color:GOLD,size:.035,transparent:true,opacity:.7,sizeAttenuation:true});
+  const points=new THREE.Points(pGeo,pMat);
+  scene.add(points);
+
+  let tmx=0,tmy=0,cmx=0,cmy=0;
+  window.addEventListener('mousemove',e=>{tmx=(e.clientX/innerWidth-.5);tmy=(e.clientY/innerHeight-.5);});
+
+  function resize(){
+    const w=innerWidth,h=Math.max(innerHeight,680);
+    renderer.setSize(w,h,false);
+    const aspect=w/h;camera.aspect=aspect;
+    // Responsive framing: on portrait/narrow screens pull the camera back
+    // and widen the FOV so the whole villa stays in frame (was cropped on mobile).
+    if(aspect<1){
+      camera.fov=52;
+      baseCamZ=6.4+(1-aspect)*5.2;   // further back the narrower it gets
+      baseCamY=1.35;
+    }else{
+      camera.fov=42;
+      baseCamZ=6.4;
+      baseCamY=1;
+    }
+    camera.updateProjectionMatrix();
+  }
+  let baseCamZ=6.4,baseCamY=1;
+  resize();window.addEventListener('resize',resize);
+
+  const clock=new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate);
+    const t=clock.getElapsedTime();
+    cmx+=(tmx-cmx)*.05;cmy+=(tmy-cmy)*.05;
+    // villa: slow turntable + mouse, gentle vertical float & tilt (stays architectural)
+    villa.rotation.y=t*.16+cmx*.7;
+    villa.position.y=-.15+Math.sin(t*.6)*.06;
+    villa.rotation.x=cmy*.18;
+    grid.rotation.y=t*.02;
+    // particles drift upward + sway
+    const arr=pGeo.attributes.position.array;
+    for(let i=0;i<pCount;i++){
+      arr[i*3+1]+=.0035;
+      if(arr[i*3+1]>6)arr[i*3+1]=-2;
+      arr[i*3]+=Math.sin(t*.5+seed[i])*.0009;
+    }
+    pGeo.attributes.position.needsUpdate=true;
+    points.rotation.y=t*.015+cmx*.25;
+    // camera parallax (around responsive base position)
+    camera.position.x+=((cmx*1.3)-camera.position.x)*.04;
+    camera.position.y+=((baseCamY-cmy*1.1)-camera.position.y)*.04;
+    camera.position.z+=(baseCamZ-camera.position.z)*.06;
+    camera.lookAt(0,-.1,0);
+    renderer.render(scene,camera);
+  }
+  animate();
+})();
+
+/* ===================== CTA ORB FOLLOW ===================== */
+(function(){
+  const orb=document.getElementById('ctaOrb'),cta=document.getElementById('cta');
+  cta.addEventListener('mousemove',e=>{
+    const r=cta.getBoundingClientRect();
+    orb.style.left=(e.clientX-r.left)+'px';orb.style.top=(e.clientY-r.top)+'px';
+  });
+})();
+</script>
+</body>
+</html>
